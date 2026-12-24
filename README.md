@@ -1,6 +1,49 @@
 # BMS Training Tool
 
-beatorajaのプレイ実績から今の実力に合った練習曲を毎日提案するツールです。ブラウザで動きます。
+beatorajaのプレイ実績から、今の実力に合った練習曲を毎日提案するツールです。2つの版があります。
+
+| | beatoraja組み込み版 | WEB版 |
+| --- | --- | --- |
+| 使う場所 | beatorajaの選曲画面 | ブラウザ（Chrome / Edge） |
+| 選曲からプレーまで | 専コンだけで完結 | 曲はbeatorajaで自分で探す |
+| 対応 | beatoraja 0.9.0（Windows） | beatoraja全般 |
+| 入手 | **[ダウンロード](https://github.com/hamaaaachi/bms-training-tool/releases/latest)** | **[開く](https://tinyurl.com/bms-training-tool)** |
+
+# beatoraja組み込み版
+
+![選曲画面に重ねて表示した今日の3曲](plugin/docs/panel.jpg)
+
+## 導入
+
+1. beatorajaを終了する
+2. [ダウンロードしたZIP](https://github.com/hamaaaachi/bms-training-tool/releases/latest)の中身を全部、`beatoraja.jar` と同じフォルダに置く
+   - `beatoraja.l4j.ini` がすでにある場合は上書きせず、`-javaagent:bms-training-tool/bms-training-tool.jar` の1行を足す
+3. いつもどおり `beatoraja.exe` で起動する。`beatoraja.exe` を使っていない場合は `start-with-training-tool.bat` で起動する
+
+選曲画面の左端に「トレーニング」と出れば成功です。外すときは、置いたファイルを全部消します（`beatoraja.l4j.ini` を残して `bms-training-tool` だけを消すと、beatorajaが起動しなくなります）。
+
+## 操作
+
+| ボタン | 動作 |
+| --- | --- |
+| E3 / Tabキー | ツールを開く・閉じる（E3長押しは、押している間だけ表示） |
+| 1 / 3 / 5 | その曲の場所へ移動。もう一度押すとプレー |
+| 2 / 4 | レベルを下げる / 上げる |
+| 6 | テーマ切り替え |
+| 7 | 別の3曲 |
+| E4 | オプション（上限、レベルアップ幅、モード） |
+| START / SELECT | beatorajaのオプション。離すとツールに戻る |
+
+E3・E4は、START・SELECTより後ろの番号の、何も割り当てていないボタンです。該当するボタンがないコントローラーでは、Tabキーとマウスで操作できます。
+
+- 3曲のどれかをリザルトまで遊ぶと、その曲だけが入れ替わります。レベルが上がったときは3曲とも入れ替わります
+- beatorajaの曲とスコアのデータベースは読むだけです。判定やスコアの処理には触りません
+- 記録は `bms-training-tool\data` に保存し、どこにも送信しません。通信するのは難易度表のダウンロードだけです
+- 表示されないときは、`beatoraja_log.xml` の「BMS Training Tool」の行に理由が残ります
+
+非公式のツールで、beatorajaの作者とは関係ありません。開発者向けの説明は [plugin/README.md](plugin/README.md) にあります。
+
+# WEB版
 
 **[BMS Training Toolを開く](https://tinyurl.com/bms-training-tool)**
 
@@ -48,7 +91,7 @@ beatorajaのプレイ実績から今の実力に合った練習曲を毎日提�
 難易度表のデータは `web/scripts/update-tables.js` で取得し、GitHub Actionsで毎日自動更新しています。
 
 <details>
-<summary>開発(ソースからビルドしたい人向け)</summary>
+<summary>WEB版の開発(ソースからビルドしたい人向け)</summary>
 
 ```bash
 npm install

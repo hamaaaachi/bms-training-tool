@@ -18,6 +18,7 @@ import { ControllerWebHidReader } from './keystroke/webHidReader';
 interface StringTable {
   appTagline: string;
   aboutLink: string;
+  modLink: string;
   devCredit: string;
   langLabel: string;
   recommendPanelTitle: string;
@@ -84,6 +85,7 @@ const STRINGS: Record<Lang, StringTable> = {
   ja: {
     appTagline: 'beatoraja連携・難易度表ベースの練習アシスタント',
     aboutLink: '使い方はこちら',
+    modLink: 'beatorajaの中で使える版(0.9.0対応)',
     devCredit: '開発者',
     langLabel: '言語',
     recommendPanelTitle: 'おすすめ選曲',
@@ -150,6 +152,7 @@ const STRINGS: Record<Lang, StringTable> = {
   en: {
     appTagline: 'A beatoraja-integrated, difficulty-table-based practice assistant',
     aboutLink: 'How to use',
+    modLink: 'In-game version (for beatoraja 0.9.0)',
     devCredit: 'Developer',
     langLabel: 'Language',
     recommendPanelTitle: 'Suggested Songs',
@@ -215,6 +218,7 @@ const STRINGS: Record<Lang, StringTable> = {
   ko: {
     appTagline: 'beatoraja 연동 · 난이도표 기반 연습 어시스턴트',
     aboutLink: '사용법 보기',
+    modLink: 'beatoraja 안에서 쓰는 버전 (0.9.0용)',
     devCredit: '개발자',
     langLabel: '언어',
     recommendPanelTitle: '추천 선곡',
@@ -1055,6 +1059,7 @@ function applyStaticStrings(): void {
   setText('app-tagline', t('appTagline'));
   setText('dev-credit-label', t('devCredit'));
   setText('about-link', t('aboutLink'));
+  setText('mod-link', t('modLink'));
   setText('recommend-panel-title', t('recommendPanelTitle'));
   setText('beatoraja-folder-label', t('beatorajaFolderLabel'));
   setText('choose-beatoraja-btn', t('chooseFolderBtn'));

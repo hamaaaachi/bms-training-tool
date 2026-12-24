@@ -6,6 +6,11 @@ on:
     paths:
       - 'web/**'
       - '.github/workflows/deploy-pages.yml'
+  # update-tables.ymlのpushはGITHUB_TOKENで行われるため、上のpushトリガーでは起動しない。
+  workflow_run:
+    workflows: ['Update difficulty table snapshot']
+    types: [completed]
+    branches: [master]
   workflow_dispatch: {}
 
 permissions:
@@ -19,6 +24,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
